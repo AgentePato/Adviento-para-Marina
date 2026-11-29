@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adviento para Marina 🦆</title>
+  <meta name="description" content="24 recursos para aprender a usar la IA gratis en el aula de Primaria, uno cada día de diciembre." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦆</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=1" />
+  <link rel="stylesheet" href="css/recursos.css?v=1" />
+</head>
+<body>
+  <div id="nieve" class="nieve" aria-hidden="true"></div>
+
+  <button id="btn-sonido" class="btn-sonido" aria-label="Activar o silenciar sonido">🔊</button>
+
+  <header class="hero">
+    <div class="hero-pato">
+      <div id="bocadillo" class="bocadillo">¡Cuac!</div>
+      <button id="pato-principal" class="pato-grande" aria-label="Pato con gorro de Navidad"></button>
+      <svg class="estanque" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 Q 25 15 50 30 T 100 30 T 150 30 T 200 30 T 250 30 T 300 30 T 350 30 T 400 30 V60 H0 Z" fill="#6EC6F0" opacity=".55"/>
+        <path d="M0 38 Q 25 24 50 38 T 100 38 T 150 38 T 200 38 T 250 38 T 300 38 T 350 38 T 400 38 V60 H0 Z" fill="#4BA8DA" opacity=".8"/>
+      </svg>
+    </div>
+    <h1 class="titulo">Adviento para Marina</h1>
+    <p class="subtitulo" id="subtitulo"></p>
+    <div id="progreso" class="progreso"></div>
+  </header>
+
+  <main>
+    <section id="calendario" class="calendario" aria-label="Cajas del calendario"></section>
+    <p class="como-va">🎁 Cada día de diciembre se abre una caja con un recurso para usar la IA en el aula.
+      Todo lo que aparece se puede usar <b>gratis</b>, sin pagar ninguna licencia.</p>
+  </main>
+
+  <footer class="pie">Hecho con 💛 y muchos cuacs · 24 días, 24 recursos</footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true">
+      <button id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">✕</button>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confeti" class="confeti" aria-hidden="true"></div>
+
+  <script src="js/data.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
