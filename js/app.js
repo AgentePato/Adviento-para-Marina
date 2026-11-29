@@ -287,8 +287,26 @@
       zonaFin);
   }
 
+  /* ---------------- bienvenida ---------------- */
+  const B = D.bienvenida;
+  function abrirBienvenida() {
+    cerrar();
+    modal.hidden = false;
+    document.body.classList.add('sin-scroll');
+    modal.scrollTop = 0;
+    contenido.append(
+      h('div', { class: 'dia-cab' }, h('h2', {}, B.titulo || '¡Hola!')),
+      h('div', { class: 'carta-texto' }, ...String(B.texto).split(/\n\s*\n/).map((t) => parrafo(t.trim()))),
+      h('div', { class: 'rec-fin', style: { marginTop: '18px' } }, h('button', { class: 'btn primario', onclick: cerrar }, '¡Vamos allá! 🎁')));
+    estado.bienvenidaLeida = true; guardar();
+  }
+  if (B) {
+    $('main').append(h('p', { class: 'rec-fin' }, h('button', { class: 'btn', onclick: abrirBienvenida }, '👋 Leer la bienvenida')));
+  }
+
   /* ---------------- arrancar ---------------- */
   pintarCalendario();
+  if (B && !estado.bienvenidaLeida && !new URLSearchParams(location.search).get('dia')) abrirBienvenida();
   const directo = Number(new URLSearchParams(location.search).get('dia'));
   if (directo >= 1 && directo <= 24 && abierta(directo)) abrirDia(directo);
   let fechaPintada = hoy().toDateString();

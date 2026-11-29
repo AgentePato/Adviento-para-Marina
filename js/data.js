@@ -24,7 +24,17 @@ window.ADVIENTO = {
   subtitulo: '24 días creando **juegos y recursos interactivos** para tu alumnado con IA gratis. Una caja cada día.',
 
   // ⚠️ Déjalo en false: cada caja solo se abre en su día de diciembre.
-  todasAbiertas: true,
+  todasAbiertas: false,
+
+  // Mensaje que sale la primera vez que se entra (y con el botón de abajo del calendario)
+  bienvenida: {
+    titulo: '¡Hola, Marina! 👋',
+    texto: `Este es tu calendario de adviento: 24 cajas, una para cada día hasta Nochebuena.
+
+En cada una encontrarás un juego o recurso interactivo para tu clase, con todo lo necesario para crearlo con IA gratis, aunque nunca hayas programado.
+
+Las cajas se abren a partir del 1 de diciembre, una cada día. ¡Que lo disfrutes! 🦆`,
+  },
 
   frasesPato: [
     '¡Cuac!',
