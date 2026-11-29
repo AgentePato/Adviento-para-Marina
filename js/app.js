@@ -143,7 +143,7 @@
     if (totalHechos() >= 24) return '¡Los 24 recursos probados! Eres una crack 🏆';
     if (t < fechaCaja(1)) {
       const faltan = Math.ceil((fechaCaja(1) - t) / 86400000);
-      return `¡Cuac! Faltan ${faltan} día${faltan === 1 ? '' : 's'} para la primera caja`;
+      return `¡Cuac! ${faltan === 1 ? 'Falta 1 día' : `Faltan ${faltan} días`} para la primera caja`;
     }
     if (t.getFullYear() === D.anio && t.getMonth() === 11 && t.getDate() <= 24) {
       const n = t.getDate();

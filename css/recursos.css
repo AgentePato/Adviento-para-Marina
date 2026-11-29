@@ -45,3 +45,11 @@
 /* que el aviso vacío no asome por abajo */
 .toast { transform: translate(-50%, calc(100% + 40px)); }
 .toast.visible { transform: translate(-50%, 0); }
+
+/* título más discreto que en el Adventoiro */
+.titulo {
+  font-family: var(--fuente); font-weight: 600;
+  font-size: clamp(34px, 8vw, 56px); line-height: 1.15;
+  color: var(--amarillo); letter-spacing: 0;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+}

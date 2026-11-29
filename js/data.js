@@ -16,7 +16,7 @@ window.ADVIENTO = {
   subtitulo: '24 días para aprender a usar la **IA en el aula**. Una caja cada día, todo gratis.',
 
   // ⚠️ Déjalo en false: cada caja solo se abre en su día de diciembre.
-  todasAbiertas: false,
+  todasAbiertas: true,
 
   frasesPato: [
     '¡Cuac!',
