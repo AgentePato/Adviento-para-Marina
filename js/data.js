@@ -11,9 +11,17 @@
    (solo para probar; vuelve a ponerlo en false antes de publicar).
    ===================================================================== */
 
+// Las IA gratuitas con las que se crean los HTML (se repiten en muchos días)
+const CREAR = [
+  { nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' },
+  { nombre: 'Claude', url: 'https://claude.ai' },
+  { nombre: 'ChatGPT', url: 'https://chatgpt.com' },
+];
+const GRATIS = 'Gratis. Con la versión gratuita de Gemini (activa **Canvas**), Claude o ChatGPT.';
+
 window.ADVIENTO = {
   anio: 2026,
-  subtitulo: '24 días para aprender a usar la **IA en el aula**. Una caja cada día, todo gratis.',
+  subtitulo: '24 días creando **juegos y recursos interactivos** para tu alumnado con IA gratis. Una caja cada día.',
 
   // ⚠️ Déjalo en false: cada caja solo se abre en su día de diciembre.
   todasAbiertas: true,
@@ -22,316 +30,102 @@ window.ADVIENTO = {
     '¡Cuac!',
     'Hola, Marina 👋',
     '¿Ya has abierto la caja de hoy? 👀',
-    'La IA ayuda, pero la maestra eres tú 👩‍🏫',
+    'Un juego nuevo cada día. ¡En enero tienes una ludoteca! 🎲',
     'Nada de nombres de alumnos en la IA, ¿eh? 🔒',
-    'Si no te gusta lo que sale, pídeselo otra vez y mejor',
-    'Revisa siempre lo que dice la IA: a veces se inventa cosas 🤥',
+    'Si el juego no sale a la primera, pídeselo otra vez y mejor',
+    'Prueba siempre el juego tú antes que la clase 🕵️',
     'Llevo el gorro porque es Navidad, no por moda',
     'Todo lo de aquí es gratis. Palabra de pato 🦆',
-    'Un recurso al día y en enero eres la reina del claustro 👑',
+    'Letra grande y botones grandes: la pizarra lo agradece',
   ],
 
   dias: [
     /* ------------------------------------------------------------ 1 */
     {
       dia: 1,
-      titulo: 'Tu primera conversación con una IA 💬',
-      intro: 'Empezamos por lo básico: qué es un chat de IA y cómo pedirle las cosas para que te dé lo que quieres.',
-      herramientas: [
-        { nombre: 'Gemini', url: 'https://gemini.google.com' },
-        { nombre: 'ChatGPT', url: 'https://chatgpt.com' },
-        { nombre: 'Copilot', url: 'https://copilot.microsoft.com' },
-        { nombre: 'Claude', url: 'https://claude.ai' },
-      ],
-      gratis: 'Los cuatro tienen versión gratuita. Solo necesitas una cuenta (por ejemplo, la de Google para Gemini).',
+      titulo: 'Tu primera página web hecha con IA 🌐',
+      intro: 'Este mes vas a crear juegos y recursos interactivos para tu clase sin saber programar. Hoy, el primero: una web que se abre con doble clic.',
+      herramientas: CREAR,
+      gratis: 'Gratis. En Gemini, activa el botón **Canvas** que hay debajo de donde escribes: así ves la página funcionando al lado del chat.',
       explicacion: [
-        'Un chat de IA es como un ayudante al que le escribes lo que necesitas y te responde al momento: te prepara una ficha, te inventa un cuento, te explica algo o te da ideas.',
-        'Lo que le escribes se llama **prompt**. Cuanto mejor explicas lo que quieres, mejor te sale. Una fórmula que funciona muy bien: **quién es + qué quieres + para quién + cómo lo quieres**.',
+        'Una página web es un archivo **HTML**: un archivo de texto con instrucciones que el navegador (Chrome, Safari, Edge…) convierte en una página con botones, colores y juegos.',
+        'Tú describes lo que quieres y la IA escribe el HTML. Lo pruebas, le pides cambios y lo guardas. Todo cabe en **un solo archivo** que funciona en el ordenador de clase, en la pizarra digital y en tablets.',
       ],
       pasos: [
-        'Entra en uno de los chats (te recomiendo **Gemini**, porque luego lo usaremos mucho) y crea tu cuenta.',
-        'Copia el prompt de abajo, cambia lo que va entre [corchetes] y pégalo.',
-        'Lee la respuesta y **sigue la conversación**: «hazlo más corto», «añade dibujos con emojis», «ponlo para 2.º en vez de 4.º». No hace falta empezar de cero.',
+        'Abre Gemini, pulsa **Canvas** y pega el prompt de abajo (cambia lo que va entre [corchetes]).',
+        'Verás la página funcionando. Pruébala y pide cambios en el chat: «pon los botones más grandes», «cambia los colores a tonos verdes».',
+        'Para guardarla, usa el botón de **descargar** del Canvas. Si no aparece, copia todo el código.',
+        'Si copias el código a mano: en Windows, abre el **Bloc de notas**, pega y guarda como `mi-pagina.html` eligiendo «Todos los archivos». En Mac, en **TextEdit** ve a Formato → Convertir a texto sin formato, pega y guarda como `mi-pagina.html`.',
+        'Haz doble clic en el archivo: ¡se abre tu página en el navegador! 🎉',
       ],
-      prompt: `Eres una maestra de Primaria con mucha experiencia y muy creativa.
-Necesito 5 ideas de actividades para empezar la clase (5 minutos cada una) sobre [tema, por ejemplo: los animales vertebrados] para alumnos de [curso, por ejemplo: 3.º de Primaria].
-Que sean dinámicas, que no necesiten material especial y que se puedan hacer en el aula.
-Preséntalas en una lista con: nombre de la actividad, cómo se hace y qué aprenden.`,
-      aula: 'Úsalo para preparar los primeros minutos de clase de mañana. Si alguna idea no te convence, dile: «cambia la 3 por algo con movimiento».',
-      truco: 'Si la respuesta no te gusta, no pasa nada: pulsa en **regenerar** o dile qué cambiar. Hablar con la IA es ir afinando poco a poco.',
+      prompt: `Crea una página web en un único archivo HTML (con el CSS y el JavaScript dentro del mismo archivo) para mi clase de [curso] de Primaria.
+Que sea la pantalla de bienvenida de cada mañana: título grande «¡Buenos días, [nombre de la clase]!», la fecha de hoy escrita con letras, el tiempo que hace (botones con ☀️ 🌧️ ☁️ ❄️ para que un alumno elija) y una frase motivadora distinta cada día.
+Diseño alegre, colores suaves, letra grande y redondeada, que se vea bien en la pizarra digital. Todo en español.`,
+      aula: 'Proyéctala al empezar el día y que el encargado elija el tiempo que hace. Es tu primer recurso interactivo, ¡y lo has hecho tú!',
+      truco: 'Si algo no funciona, díselo tal cual: «al pulsar el sol no pasa nada». La IA lo arregla.',
     },
 
     /* ------------------------------------------------------------ 2 */
     {
       dia: 2,
-      titulo: 'Las normas de oro: privacidad y sentido crítico 🔒',
-      intro: 'Antes de lanzarnos, lo más importante: qué no hay que hacer nunca con la IA cuando trabajas con niños.',
+      titulo: 'La receta del prompt perfecto (y las normas de oro) 📝',
+      intro: 'Antes de lanzarnos a hacer juegos, la plantilla que vas a usar todo el mes y lo que no hay que hacer nunca.',
+      herramientas: CREAR,
       gratis: 'Esto no cuesta nada, pero vale oro.',
       explicacion: [
-        '**1. Nunca metas datos personales de alumnos**: ni nombres, ni fotos, ni notas, ni informes, ni datos de salud o de familias. Lo que escribes en la IA sale de tu ordenador y se guarda en servidores de otras empresas.',
-        '**2. La IA la usas tú, no los niños.** La mayoría de estas herramientas piden tener al menos 13 años (o 18) para usarlas solo. En Primaria, la IA es una herramienta de la maestra: tú preparas y proyectas.',
-        '**3. Revisa siempre lo que te da.** La IA a veces se equivoca o se inventa datos con total seguridad (se llama «alucinar»). Tú eres la experta: comprueba fechas, cifras y contenidos antes de llevarlos a clase.',
-        '**4. Consulta lo que dice tu centro y tu comunidad** sobre el uso de IA y de plataformas digitales con alumnado.',
+        'Para que la IA te haga un buen recurso, dile siempre: **qué tipo de juego**, **para qué curso**, **el contenido** (preguntas, palabras…), **cómo debe funcionar** y **cómo se tiene que ver**. Y la frase mágica: «en un único archivo HTML».',
+        '**Normas de oro:** nunca metas en la IA datos de alumnos (nombres, fotos, notas, informes). La IA la usas tú para crear; los niños juegan con lo que tú has creado. Y **prueba siempre el juego** antes de llevarlo a clase: a veces la IA se equivoca en una respuesta.',
       ],
       pasos: [
-        'Cuando necesites hablar de un caso concreto, **cambia los datos**: «un alumno de 8 años con dificultades en la lectura», no su nombre.',
-        'Usa el prompt de abajo para pedirle a la IA que te ayude a quitar datos personales de un texto antes de trabajar con él.',
+        'Guarda la plantilla de abajo en un documento: la usarás muchísimo.',
+        'Pruébala hoy con un juego cualquiera que se te ocurra.',
+        'Fíjate en lo que sale mejor o peor y ve afinando tu plantilla.',
       ],
-      prompt: `Te voy a pegar un texto. Antes de hacer nada más, reescríbelo quitando o cambiando cualquier dato personal: nombres de personas (cámbialos por «Alumno A», «Alumno B»…), nombres del colegio, direcciones, teléfonos, fechas de nacimiento y cualquier dato que permita saber de quién se habla.
-Devuélveme solo el texto anonimizado.
-
-[Aquí pegas el texto, pero mejor si ya lo has anonimizado tú antes 😉]`,
-      aula: 'Puedes hablar de esto con tus alumnos: «Las máquinas pueden equivocarse, por eso siempre comprobamos». Es una forma estupenda de trabajar el pensamiento crítico.',
-      truco: 'En Gemini y ChatGPT puedes desactivar en los ajustes que tus conversaciones se usen para entrenar la IA. Busca «Actividad» o «Controles de datos».',
+      prompt: `Crea un [tipo de juego o recurso] en un único archivo HTML (con el CSS y el JavaScript dentro) para alumnos de [curso] de Primaria.
+CONTENIDO: [preguntas, palabras, operaciones… o «invéntalo tú sobre el tema X»]
+CÓMO FUNCIONA: [reglas, qué pasa al acertar y al fallar, puntuación, final]
+CÓMO SE VE: alegre, colores suaves, letra muy grande y botones grandes para la pizarra digital y tablets. Que funcione con el dedo y con el ratón.
+EXTRAS: sonidos con botón para silenciarlos, confeti al terminar y botón de volver a jugar.
+Pon todos los textos y el contenido al principio del código, para que yo pueda cambiarlos fácilmente. Todo en español y que funcione sin internet.`,
+      aula: 'Esta plantilla sirve para todos los días que vienen. Cuando domines la receta, inventarás tus propios juegos.',
+      truco: 'La frase «pon todos los textos al principio del código» es oro: así puedes cambiar las preguntas tú misma abriendo el archivo con el Bloc de notas, sin volver a la IA.',
     },
 
     /* ------------------------------------------------------------ 3 */
     {
       dia: 3,
-      titulo: 'Programar una situación de aprendizaje 📅',
-      intro: 'La IA no hace la programación por ti, pero te da un primer borrador en un minuto para que tú lo ajustes.',
-      herramientas: [{ nombre: 'Gemini', url: 'https://gemini.google.com' }, { nombre: 'ChatGPT', url: 'https://chatgpt.com' }],
-      gratis: 'Con la versión gratuita de cualquier chat de IA.',
-      explicacion: 'Las situaciones de aprendizaje (LOMLOE) llevan su tiempo: reto, actividades, criterios, evaluación… La IA es muy buena dándote una estructura de partida y muchas ideas de actividades.',
+      titulo: 'El concurso de preguntas por equipos 🏆',
+      intro: 'Un concurso tipo test con marcador y equipos, para repasar cualquier tema en la pizarra digital.',
+      herramientas: CREAR,
+      gratis: GRATIS,
       pasos: [
-        'Copia el prompt y rellena los [corchetes] con tu curso, tu tema y el tiempo que tienes.',
-        'Cuando te dé el borrador, pídele cambios: «añade una actividad cooperativa», «la sesión 3 es demasiado larga», «añade una adaptación para un alumno con TDAH».',
-        '**Revisa los criterios y competencias** con el currículo oficial de tu comunidad: la IA puede mezclar normativas.',
+        'Pega el prompt en Gemini con Canvas (o en Claude).',
+        'Juega una partida tú primero para comprobar que las respuestas correctas están bien.',
+        'Guárdalo. Para otro tema, pídele: «cambia las preguntas por 10 sobre [nuevo tema]».',
       ],
-      prompt: `Actúa como experta en didáctica de Primaria y en la LOMLOE.
-Diseña una situación de aprendizaje para [curso] sobre [tema], de [número] sesiones de [duración] minutos.
-Incluye:
-1. Título atractivo y reto o pregunta inicial que enganche a los niños.
-2. Objetivos en lenguaje sencillo.
-3. Secuencia de sesiones: qué se hace en cada una, agrupamientos y materiales.
-4. Al menos una actividad cooperativa y una manipulativa.
-5. Producto final.
-6. Cómo evaluar (instrumentos sencillos).
-7. Medidas de atención a la diversidad (DUA).
-Preséntalo con títulos claros y en tablas cuando sea útil.`,
-      aula: 'Cuando la tengas, pídele: «Escríbeme el reto inicial como si fuera una carta misteriosa para leerla en clase». ¡Así empiezas la unidad con intriga!',
+      prompt: `Crea un juego en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria: un concurso de 10 preguntas tipo test sobre [tema].
+- Una pregunta cada vez, con 3 o 4 respuestas en botones grandes de colores.
+- Al pulsar, que diga si está bien o mal con una explicación muy corta, un sonido alegre o de error y un botón «Siguiente».
+- Al principio, elegir jugar solos o con 2 equipos (rojo y azul) que se turnan, cada uno con su marcador.
+- Barra de progreso arriba.
+- Pantalla final con confeti, el resultado y un botón «Jugar otra vez» que baraje las preguntas y las respuestas.
+- Letra muy grande para la pizarra digital. Todo en español. Que funcione sin internet.
+Pon las preguntas al principio del código para que yo pueda cambiarlas.`,
+      aula: 'Úsalo para repasar al final del tema. Mejor aún: que cada grupo invente 2 preguntas y tú las metes en el juego. ¡Repasan dos veces!',
     },
 
     /* ------------------------------------------------------------ 4 */
     {
       dia: 4,
-      titulo: 'Una ficha, tres niveles 🪜',
-      intro: 'Cada clase es un mundo. Hoy aprendes a adaptar la misma actividad para que todos puedan participar.',
-      herramientas: [{ nombre: 'Gemini', url: 'https://gemini.google.com' }, { nombre: 'Copilot', url: 'https://copilot.microsoft.com' }],
-      gratis: 'Con la versión gratuita de cualquier chat de IA.',
-      explicacion: 'Adaptar una ficha a distintos niveles a mano lleva mucho tiempo. La IA puede hacer en segundos una versión de apoyo, una estándar y una de ampliación, o convertir un texto en **lectura fácil**.',
-      pasos: [
-        'Copia el texto o la actividad que ya usas (sin datos de alumnos).',
-        'Usa el prompt de abajo para generar los tres niveles.',
-        'Pídele después: «pásalo a una tabla para copiarlo en Word o Google Docs».',
-      ],
-      prompt: `Tengo esta actividad para [curso] de Primaria:
-[pega aquí tu actividad o texto]
-
-Hazme tres versiones:
-🟢 Nivel apoyo: frases cortas, vocabulario sencillo, pistas y ejemplos resueltos.
-🟡 Nivel estándar: la actividad tal y como está, mejorada si hace falta.
-🔴 Nivel reto: preguntas que hagan pensar más (relacionar, opinar, inventar).
-Mantén el mismo tema en las tres, para que toda la clase trabaje lo mismo a la vez.`,
-      extra: {
-        titulo: '📖 Bonus: lectura fácil',
-        texto: 'Prueba también: «Reescribe este texto en lectura fácil para un alumno de [edad] años: frases cortas, una idea por frase y sin palabras difíciles». Muy útil para alumnado con dificultades lectoras o que está aprendiendo español.',
-      },
-      aula: 'Imprime los tres niveles con un símbolo discreto (círculo, cuadrado, triángulo) en lugar de colores o números, para que nadie se sienta etiquetado.',
-    },
-
-    /* ------------------------------------------------------------ 5 */
-    {
-      dia: 5,
-      titulo: 'Cuentos a medida para tu clase 📚',
-      intro: 'Un cuento inventado sobre lo que estáis aprendiendo engancha muchísimo. Hoy creas el primero.',
-      herramientas: [{ nombre: 'Gemini', url: 'https://gemini.google.com' }],
-      gratis: 'Gratis con tu cuenta de Google.',
-      explicacion: 'Puedes pedirle a la IA un cuento con los personajes, valores o contenidos que quieras: un cuento para trabajar las fracciones, un conflicto del patio o el vocabulario de inglés. En Gemini puedes incluso crear **libros ilustrados**: busca la opción «Storybook» (libro de cuentos) en el apartado de Gems.',
-      pasos: [
-        'Abre Gemini y pega el prompt de abajo.',
-        'Si aparece la opción de libro ilustrado (Storybook), pruébala: te hará un cuento con dibujos página a página, que puedes proyectar en la pizarra.',
-        'Lee el cuento entero antes de usarlo en clase y ajusta lo que no te encaje.',
-      ],
-      prompt: `Escribe un cuento para niños de [edad] años que ayude a entender [contenido, por ejemplo: que las plantas necesitan luz, agua y aire].
-Protagonista: [un personaje, por ejemplo: una semilla curiosa llamada Pipa].
-Que dure unos 4 minutos leído en voz alta, con frases sencillas, algún diálogo divertido y un final que invite a hacer una pregunta a la clase.
-Al final, añade 3 preguntas de comprensión y 1 pregunta para debatir.`,
-      aula: 'Lee el cuento y para justo antes del final: que los niños inventen cómo acaba, en grupos. Después leéis el final de la IA y comparáis.',
-      truco: 'Pídele que use los nombres de personajes que elijan tus alumnos (inventados, nunca sus nombres reales): se sentirán coautores.',
-    },
-
-    /* ------------------------------------------------------------ 6 */
-    {
-      dia: 6,
-      titulo: 'Imágenes para tus materiales 🎨',
-      intro: 'Ilustraciones a medida para fichas, carteles y presentaciones, sin buscar durante horas en internet.',
-      herramientas: [
-        { nombre: 'Microsoft Designer', url: 'https://designer.microsoft.com' },
-        { nombre: 'Gemini', url: 'https://gemini.google.com' },
-      ],
-      gratis: 'Microsoft Designer es gratis con una cuenta de Microsoft (tiene un número de imágenes al día). Gemini también crea imágenes en su versión gratuita.',
-      explicacion: 'Describe con palabras la imagen que quieres y la IA la dibuja. Funciona mejor si dices el **estilo** (dibujo infantil, acuarela, dibujo para colorear…), el **contenido** y el **fondo**.',
-      pasos: [
-        'Entra en Microsoft Designer (o pídeselo directamente a Gemini en el chat).',
-        'Copia el prompt y cambia el tema.',
-        'Descarga la que más te guste. Si algo sale raro (manos extrañas, letras sin sentido), pide otra.',
-      ],
-      prompt: `Ilustración infantil, estilo dibujo animado suave y colores alegres, de [lo que quieres, por ejemplo: un erizo bibliotecario ordenando libros en una estantería].
-Fondo blanco liso, sin texto, apta para una ficha de Primaria.`,
-      extra: {
-        titulo: '🖍️ Bonus: dibujos para colorear',
-        texto: 'Cambia el estilo por: «dibujo para colorear, solo contornos negros gruesos, sin sombras ni colores, fondo blanco». ¡Fichas de colorear del tema que quieras!',
-      },
-      aula: 'Haz un cartel con las normas de clase ilustradas, o una imagen «misteriosa» para empezar el tema: ¿qué creéis que vamos a aprender hoy?',
-      truco: 'La IA no escribe bien textos dentro de las imágenes. Pide siempre «sin texto» y añade tú las palabras después en Canva o en Word.',
-    },
-
-    /* ------------------------------------------------------------ 7 */
-    {
-      dia: 7,
-      titulo: 'Canva para Educación: tu taller de diseño 🖌️',
-      intro: 'Presentaciones, fichas, carteles y vídeos bonitos con plantillas y herramientas de IA dentro.',
-      herramientas: [{ nombre: 'Canva para Educación', url: 'https://www.canva.com/education/' }],
-      gratis: 'Canva para Educación es **gratis para docentes** de centros educativos. Hay que verificar que eres maestra (con tu correo del centro o un documento).',
-      explicacion: 'Canva tiene miles de plantillas educativas y, con la cuenta de docente, incluye funciones de pago gratis y herramientas de IA: escribir textos, crear imágenes o convertir un documento en presentación.',
-      pasos: [
-        'Entra en Canva para Educación y regístrate como docente. La verificación puede tardar unos días, pero mientras puedes usar Canva gratis.',
-        'Busca una plantilla: «ficha de lectura», «presentación ciencias», «diploma infantil»…',
-        'Prueba las funciones de IA de Canva (busca el botón de **Magic** o **Canva IA**): pídele un texto o una imagen dentro de tu diseño.',
-      ],
-      prompt: `Crea el texto para una presentación de 6 diapositivas sobre [tema] para [curso] de Primaria.
-Para cada diapositiva dame: un título corto, 2 o 3 frases muy sencillas y una idea de imagen.
-La última diapositiva, una pregunta para que los niños piensen.`,
-      aula: 'Haz tú la presentación con este texto (pégalo en Canva o en el chat de Canva IA) y proyéctala. Para los diplomas de fin de trimestre, Canva es imbatible.',
-      truco: 'Desde Canva puedes descargar en PDF para imprimir o compartir un enlace de solo lectura para las familias.',
-    },
-
-    /* ------------------------------------------------------------ 8 */
-    {
-      dia: 8,
-      titulo: 'NotebookLM: la IA que lee tus documentos 📓',
-      intro: 'Sube tus apuntes, el libro o una guía, y la IA responde solo con lo que hay en ellos. Incluso te hace un «podcast».',
-      herramientas: [{ nombre: 'NotebookLM', url: 'https://notebooklm.google.com' }],
-      gratis: 'Gratis con tu cuenta de Google.',
-      explicacion: 'A diferencia de un chat normal, NotebookLM trabaja **solo con las fuentes que tú le das** (PDF, documentos, páginas web, vídeos de YouTube). Así se inventa mucho menos y te dice de dónde saca cada cosa.',
-      pasos: [
-        'Entra en NotebookLM y crea un cuaderno nuevo.',
-        'Sube un documento: el tema del libro en PDF, un artículo sobre una metodología, el decreto del currículo…',
-        'Pídele un resumen, una guía de estudio, preguntas tipo test o un esquema.',
-        'Prueba el **Resumen en audio**: genera una conversación tipo podcast sobre tus documentos. Puedes pedirlo en español.',
-      ],
-      prompt: `A partir de las fuentes, crea:
-1. Un resumen del tema en 10 frases sencillas para niños de [curso].
-2. 10 preguntas tipo test con 3 opciones (marca la correcta).
-3. 5 palabras clave con su definición para un glosario de clase.`,
-      aula: 'Sube el decreto de currículo de tu comunidad y pregúntale: «¿Qué criterios de evaluación de 3.º tienen que ver con la lectura en voz alta?». Te ahorra muchas búsquedas.',
-      truco: 'Recuerda la norma del día 2: sube materiales, no documentos con datos de tus alumnos.',
-    },
-
-    /* ------------------------------------------------------------ 9 */
-    {
-      dia: 9,
-      titulo: 'Rúbricas en un minuto 📊',
-      intro: 'Evaluar con criterios claros es más justo y más fácil de explicar a los niños y a las familias.',
-      herramientas: [{ nombre: 'Gemini', url: 'https://gemini.google.com' }, { nombre: 'ChatGPT', url: 'https://chatgpt.com' }],
-      gratis: 'Con la versión gratuita de cualquier chat de IA.',
-      explicacion: 'Una rúbrica es una tabla con lo que vas a valorar y los niveles de logro. La IA te la prepara en segundos, y puedes pedirle también una versión con dibujos para que la entiendan los propios alumnos.',
-      pasos: [
-        'Copia el prompt y di qué tarea vas a evaluar.',
-        'Pídele que la ajuste: «solo 3 niveles», «añade un criterio de trabajo en equipo».',
-        'Copia la tabla en Word o Google Docs (se pega con formato de tabla).',
-      ],
-      prompt: `Crea una rúbrica para evaluar [tarea, por ejemplo: una exposición oral sobre un animal] en [curso] de Primaria.
-Tabla con 4 criterios y 4 niveles (Excelente, Bien, Regular, Hay que mejorar).
-Descripciones cortas y concretas.
-Después, haz una versión para los alumnos (autoevaluación) con frases en primera persona del tipo «Hablo alto y claro» y caritas 😃 🙂 😐 ☹️.`,
-      aula: 'Enseña la rúbrica de autoevaluación **antes** de la tarea: los niños saben qué se espera de ellos y se autoevalúan al terminar.',
-    },
-
-    /* ------------------------------------------------------------ 10 */
-    {
-      dia: 10,
-      titulo: 'Escribir a las familias sin agobios ✉️',
-      intro: 'Circulares, avisos, notas de excursión o mensajes delicados: la IA te ayuda a encontrar el tono.',
-      herramientas: [{ nombre: 'Gemini', url: 'https://gemini.google.com' }, { nombre: 'Copilot', url: 'https://copilot.microsoft.com' }],
-      gratis: 'Con la versión gratuita de cualquier chat de IA.',
-      explicacion: 'La IA es muy buena redactando: le das la idea en dos líneas y te devuelve un mensaje claro, amable y bien escrito. También lo puede traducir para familias que no hablan español.',
-      pasos: [
-        'Escribe lo esencial: qué pasa, cuándo y qué tienen que hacer las familias.',
-        '**Nada de nombres ni datos concretos** de alumnos: los añades tú al final, fuera de la IA.',
-        'Pídele una versión más corta para WhatsApp o la app del cole, y una traducción si la necesitas.',
-      ],
-      prompt: `Redacta una circular para las familias de [curso] con un tono cercano y claro.
-Información: [por ejemplo: el viernes 12 vamos al teatro, salimos a las 9:30 y volvemos a las 13:00; hay que traer almuerzo y la autorización firmada antes del miércoles].
-Máximo 10 líneas. Después, haz una versión de 3 líneas para enviar por mensaje y tradúcela también al [idioma].`,
-      aula: 'Para mensajes delicados, prueba: «Ayúdame a decir esto de forma empática y constructiva: [situación general sin datos]». Te da un punto de partida tranquilo.',
-    },
-
-    /* ------------------------------------------------------------ 11 */
-    {
-      dia: 11,
-      titulo: 'Tu primera página web hecha con IA 🌐',
-      intro: '¡Día importante! Hoy descubres que puedes crear páginas web y juegos sin saber programar. La IA escribe el código por ti.',
-      herramientas: [
-        { nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' },
-        { nombre: 'Claude', url: 'https://claude.ai' },
-        { nombre: 'ChatGPT', url: 'https://chatgpt.com' },
-      ],
-      gratis: 'Gratis. En Gemini, activa el botón **Canvas** que hay debajo de donde escribes: así ves la página funcionando al lado del chat.',
-      explicacion: [
-        'Una página web es un archivo **HTML**: un archivo de texto con instrucciones que el navegador (Chrome, Safari, Edge…) convierte en una página con botones, colores y juegos.',
-        'No necesitas aprender a programar: describes lo que quieres y la IA escribe el HTML. Tú lo pruebas, le pides cambios y lo guardas. Todo cabe en **un solo archivo** que se abre con doble clic.',
-      ],
-      pasos: [
-        'Abre Gemini, pulsa **Canvas** y pega el prompt de abajo.',
-        'Verás la página funcionando. Pruébala y pide cambios: «pon los botones más grandes», «cambia los colores a tonos verdes».',
-        'Para guardarla: usa el botón de **descargar** o **compartir** del Canvas. Si no aparece, copia todo el código y pégalo en un documento de texto nuevo.',
-        'Si copias el código a mano: en Windows, abre el **Bloc de notas**, pega y guarda como `mi-pagina.html` eligiendo «Todos los archivos». En Mac, en **TextEdit** ve a Formato → Convertir a texto sin formato, pega y guarda como `mi-pagina.html`.',
-        'Haz doble clic en el archivo: ¡se abre tu página en el navegador! 🎉',
-      ],
-      prompt: `Crea una página web en un único archivo HTML (con el CSS y el JavaScript dentro del mismo archivo) para mi clase de [curso] de Primaria.
-Que sea la portada de nuestra clase: título grande «La clase de los [nombre de la clase]», un dibujo hecho con emojis, la fecha de hoy, y 4 botones grandes: «Normas», «Horario», «Rincón de lectura» y «Juegos». Al pulsar cada botón, que aparezca debajo un texto de ejemplo que yo pueda cambiar luego.
-Diseño alegre, colores suaves, letra grande y redondeada, que se vea bien en la pizarra digital y en tablet. Todo en español.`,
-      aula: 'Proyecta tu página como «pantalla de bienvenida» cada mañana. En los próximos días vamos a llenarla de juegos.',
-      truco: 'Si algo no funciona, díselo tal cual: «al pulsar Horario no pasa nada». La IA lo arregla. El día 16 vemos más trucos para mejorar tus páginas.',
-    },
-
-    /* ------------------------------------------------------------ 12 */
-    {
-      dia: 12,
-      titulo: 'Juego HTML: el concurso de preguntas 🏆',
-      intro: 'Tu primer juego de verdad: un concurso tipo test con marcador, para jugar en la pizarra digital.',
-      herramientas: [{ nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' }, { nombre: 'Claude', url: 'https://claude.ai' }],
-      gratis: 'Gratis, igual que ayer.',
-      explicacion: 'Con un buen prompt la IA te crea un concurso completo. Lo mejor: lo reutilizas para cualquier tema cambiando solo las preguntas.',
-      pasos: [
-        'Abre Gemini con **Canvas** (o Claude) y pega el prompt.',
-        'Juega una partida tú primero para comprobar que las respuestas correctas están bien.',
-        'Guárdalo como en el día 11. Para otro tema, pídele: «cambia las preguntas por 10 sobre [nuevo tema]».',
-      ],
-      prompt: `Crea un juego en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria: un concurso de 10 preguntas tipo test sobre [tema].
-- Una pregunta cada vez, con 3 o 4 respuestas en botones grandes de colores.
-- Al pulsar, que diga si está bien o mal con una explicación muy corta, un sonido alegre o de error y un botón «Siguiente».
-- Marcador de aciertos arriba y barra de progreso.
-- Modo equipos: que se pueda elegir jugar con 2 equipos (rojo y azul) que se turnan, cada uno con su marcador.
-- Pantalla final con confeti, el resultado y un botón «Jugar otra vez» que baraje las preguntas.
-- Letra muy grande para la pizarra digital. Todo en español. Que funcione sin internet.`,
-      aula: 'Úsalo para repasar antes de un examen o al final del tema, por equipos. Los niños pueden inventar preguntas y tú se las pides a la IA para meterlas en el juego.',
-    },
-
-    /* ------------------------------------------------------------ 13 */
-    {
-      dia: 13,
-      titulo: 'Juego HTML: memory de parejas 🧠',
-      intro: 'El clásico juego de encontrar parejas, con el vocabulario que estéis trabajando.',
-      herramientas: [{ nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' }, { nombre: 'Claude', url: 'https://claude.ai' }],
-      gratis: 'Gratis.',
+      titulo: 'Memory de parejas 🧠',
+      intro: 'El clásico juego de encontrar parejas, con el contenido que estéis trabajando.',
+      herramientas: CREAR,
+      gratis: GRATIS,
       explicacion: 'Las parejas no tienen por qué ser iguales: pueden ser **palabra y dibujo**, **operación y resultado**, **palabra en inglés y en español** o **animal y su hábitat**. Así el juego sirve para cualquier asignatura.',
       pasos: [
         'Decide qué tipo de parejas quieres y escríbelas en el prompt.',
-        'Pega el prompt en Gemini con Canvas o en Claude.',
-        'Pruébalo y guárdalo. Pide versiones fáciles (6 parejas) y difíciles (12 parejas).',
+        'Pégalo, pruébalo y guárdalo.',
+        'Pide una versión fácil (6 parejas) y otra difícil (12 parejas) para atender a distintos niveles.',
       ],
       prompt: `Crea un juego de memoria (parejas) en un único archivo HTML con CSS y JavaScript dentro, para niños de [curso] de Primaria.
 Parejas (cada pareja son dos cartas distintas que van juntas):
@@ -345,285 +139,513 @@ Parejas (cada pareja son dos cartas distintas que van juntas):
 - Cartas grandes boca abajo con un dorso bonito; al girar, animación de volteo.
 - Si las dos cartas son pareja se quedan descubiertas con un brillo; si no, se vuelven a girar.
 - Contador de intentos y cronómetro.
+- Selector de dificultad: 6, 8 o 12 parejas.
 - Mensaje de enhorabuena al terminar y botón para volver a jugar (barajando).
 - Que funcione con el dedo en tablet y en pizarra digital. Todo en español.`,
       aula: 'Perfecto para un rincón de tablets o para jugar en gran grupo: cada niño sale a levantar dos cartas.',
     },
 
-    /* ------------------------------------------------------------ 14 */
+    /* ------------------------------------------------------------ 5 */
     {
-      dia: 14,
-      titulo: 'Herramientas HTML para el día a día ⏱️',
-      intro: 'No todo son juegos: hoy creas pequeñas herramientas que te salvan la clase.',
-      herramientas: [{ nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' }, { nombre: 'Claude', url: 'https://claude.ai' }],
-      gratis: 'Gratis.',
-      explicacion: 'Una ruleta para elegir quién sale a la pizarra, un temporizador visual para las tareas, un semáforo del ruido… Son páginas sencillas que la IA te hace en un minuto y que usarás todos los días.',
+      dia: 5,
+      titulo: 'Adivina la palabra (el muñeco de nieve) ⛄',
+      intro: 'El juego del ahorcado, pero en versión Primaria: un muñeco de nieve que se derrite con cada fallo.',
+      herramientas: CREAR,
+      gratis: GRATIS,
       pasos: [
-        'Elige una herramienta del prompt (o pide las tres en una misma página con pestañas).',
-        'Los nombres de la ruleta los escribes tú **en la propia página**, una vez abierta en tu ordenador: así no pasan por la IA.',
-        'Guárdala en el escritorio del ordenador de clase para tenerla siempre a mano.',
+        'Escribe tu lista de palabras con una pista para cada una.',
+        'Pega el prompt y prueba que las tildes y la Ñ funcionan bien.',
+        'Guárdalo y cámbiale las palabras cada vez que empecéis un tema.',
       ],
-      prompt: `Crea una página web en un único archivo HTML (CSS y JavaScript dentro) con 3 herramientas para el aula de Primaria, cada una en una pestaña:
-1. Ruleta: una caja de texto donde escribo nombres (uno por línea), botón «Girar» y una ruleta de colores que gira con sonido y muestra el elegido en grande. Opción de quitar al que ya ha salido. Que se guarde la lista en el navegador.
-2. Temporizador: botones rápidos de 1, 3, 5 y 10 minutos, una cuenta atrás enorme y un círculo que se va vaciando. Que avise con un sonido suave al terminar.
-3. Semáforo de trabajo: tres botones (verde: trabajo en silencio, amarillo: hablamos en voz baja, rojo: atención a la maestra) que ponen toda la pantalla de ese color con un icono grande.
-Diseño alegre, botones grandes, letra muy legible en pizarra digital. Todo en español.`,
-      aula: 'La ruleta da mucho juego: elegir quién lee, quién reparte o el orden de las exposiciones. Y el temporizador visual ayuda muchísimo a los que se agobian con el tiempo.',
-    },
-
-    /* ------------------------------------------------------------ 15 */
-    {
-      dia: 15,
-      titulo: 'Juegos de palabras: ahorcado y sopa de letras 🔤',
-      intro: 'Dos clásicos que encantan, con las palabras de tu tema.',
-      herramientas: [{ nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' }, { nombre: 'Claude', url: 'https://claude.ai' }],
-      gratis: 'Gratis.',
-      explicacion: 'Con el mismo truco de los días anteriores, puedes tener tu propio ahorcado (con un dibujo que no sea un ahorcado, ¡que somos de Primaria!) y una sopa de letras que se genera sola y se puede imprimir.',
-      pasos: [
-        'Escribe tu lista de palabras en el prompt.',
-        'Pégalo en Gemini con Canvas o en Claude. Primero un juego y luego el otro, para que no se líe.',
-        'Prueba la opción de imprimir de la sopa de letras.',
-      ],
-      prompt: `Crea un juego en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria: un juego de adivinar palabras tipo «ahorcado», pero en vez de un ahorcado, con un muñeco de nieve que se va derritiendo con cada fallo (7 fallos).
+      prompt: `Crea un juego en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria: adivinar palabras letra a letra. En vez de un ahorcado, un muñeco de nieve dibujado que se va derritiendo con cada fallo (7 fallos).
 Palabras del juego, cada una con su pista:
 [por ejemplo:
 VOLCÁN – Montaña que expulsa lava
 GLACIAR – Gran masa de hielo que se mueve muy despacio
-...]
-- Teclado en pantalla con letras grandes (incluida la Ñ), las tildes no cuentan.
-- Al acertar la palabra, confeti y botón para la siguiente.
-- Al final, cuántas ha acertado.
-Todo en español.
-
-Después, en otro archivo HTML aparte, una sopa de letras con esas mismas palabras: que se genere sola, que se puedan marcar las palabras arrastrando el dedo o el ratón, y con un botón «Imprimir» que la saque bonita en un folio.`,
-      aula: 'El ahorcado en la pizarra digital por equipos, y la sopa impresa para los que terminan antes. ¡Mismas palabras, dos formas de repasar!',
+ARCHIPIÉLAGO – Grupo de islas]
+- Teclado en pantalla con letras grandes (incluida la Ñ). Las tildes no cuentan: si pulsan A, se descubren también las Á.
+- Botón de pista.
+- Al acertar la palabra, confeti y botón para la siguiente. Si se derrite, que enseñe la palabra.
+- Marcador de palabras acertadas.
+Todo en español. Pon las palabras al principio del código.`,
+      aula: 'Juego por equipos en la pizarra: cada equipo dice una letra por turno. Ideal para el vocabulario nuevo del tema.',
     },
 
-    /* ------------------------------------------------------------ 16 */
+    /* ------------------------------------------------------------ 6 */
     {
-      dia: 16,
-      titulo: 'Arreglar y mejorar tus HTML 🔧',
-      intro: 'Tus páginas no saldrán perfectas a la primera, y no pasa nada. Hoy aprendes a pedir cambios como una profesional.',
-      herramientas: [{ nombre: 'Gemini (Canvas)', url: 'https://gemini.google.com' }, { nombre: 'Claude', url: 'https://claude.ai' }],
-      gratis: 'Gratis.',
-      explicacion: 'Lo que más se tarda no es crear la página, sino ajustarla. La clave: **explica lo que ves y lo que querrías ver**, un cambio cada vez.',
+      dia: 6,
+      titulo: 'Sopa de letras interactiva e imprimible 🔤',
+      intro: 'Una sopa de letras que se genera sola: se juega en la tablet o se imprime para los que acaban antes.',
+      herramientas: CREAR,
+      gratis: GRATIS,
       pasos: [
-        'Abre de nuevo el chat donde la creaste (los chats se guardan a la izquierda) y pide los cambios ahí.',
-        'Si empiezas un chat nuevo, **pega el código completo** de tu página y debajo lo que quieres cambiar.',
-        'Si algo deja de funcionar, dile: «Antes funcionaba el botón X y ahora no. Arréglalo sin cambiar nada más».',
+        'Pon tus palabras en el prompt (mejor sin tildes, o pide que las quite).',
+        'Pruébala arrastrando el dedo o el ratón.',
+        'Prueba el botón de imprimir: cada vez que pulses «Nueva sopa» sale distinta.',
+      ],
+      prompt: `Crea una sopa de letras en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria.
+Palabras: [por ejemplo: SOL, LUNA, TIERRA, MARTE, ESTRELLA, COMETA, PLANETA, GALAXIA]
+- Que se genere sola en una cuadrícula de [12x12], con palabras en horizontal, vertical y diagonal (en nivel fácil solo horizontal y vertical).
+- Se marcan arrastrando el dedo o el ratón de la primera a la última letra. Al acertar, la palabra se pinta de un color y se tacha en la lista.
+- Botón «Nueva sopa» que la vuelva a generar distinta.
+- Botón «Imprimir» que la saque bonita en un folio, en blanco y negro, con la lista de palabras y un hueco para el nombre.
+- Confeti al encontrarlas todas. Letras grandes. Todo en español.`,
+      aula: 'Imprime varias distintas: así no se copian las soluciones entre compañeros. 😉',
+    },
+
+    /* ------------------------------------------------------------ 7 */
+    {
+      dia: 7,
+      titulo: 'Arrastra y clasifica 🗂️',
+      intro: 'Arrastrar tarjetas a la caja correcta: uno de los juegos más útiles para cualquier asignatura.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'Clasificar es una forma estupenda de aprender: **vertebrados e invertebrados**, **sustantivos, adjetivos y verbos**, **números pares e impares**, **seres vivos e inertes**, **reciclaje** (amarillo, azul, verde)…',
+      pasos: [
+        'Elige las categorías y escribe qué va en cada una.',
+        'Pega el prompt y prueba a arrastrar con el ratón y, si puedes, con el dedo en una tablet.',
+        'Pide que las tarjetas tengan emojis: así funciona también con los más pequeños que aún no leen bien.',
+      ],
+      prompt: `Crea un juego de arrastrar y clasificar en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria.
+Categorías y elementos:
+[por ejemplo:
+🟡 Contenedor amarillo: lata, brik, botella de plástico, bolsa de plástico
+🔵 Contenedor azul: periódico, caja de cartón, revista
+🟢 Contenedor verde: botella de cristal, tarro de mermelada]
+- Las tarjetas aparecen mezcladas abajo, cada una con su emoji y su nombre.
+- Arriba, una caja grande para cada categoría con su color.
+- Se arrastran con el ratón y con el dedo (que funcione bien en tablets y pizarra digital).
+- Si la sueltan en la caja correcta, se queda dentro con un sonido alegre; si no, vuelve a su sitio temblando.
+- Contador de aciertos y confeti al terminar. Botón para volver a jugar barajando.
+Todo en español. Pon las categorías y los elementos al principio del código.`,
+      aula: 'En la pizarra digital, que cada alumno salga a clasificar una tarjeta y explique por qué la pone ahí.',
+    },
+
+    /* ------------------------------------------------------------ 8 */
+    {
+      dia: 8,
+      titulo: 'Ordena la frase 🧩',
+      intro: 'Palabras desordenadas que hay que colocar para formar una frase. Para lengua, inglés o para ordenar los pasos de un proceso.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'Con el mismo juego puedes **ordenar palabras** para formar oraciones, **ordenar las sílabas** de una palabra, **ordenar los pasos** de un experimento o **ordenar hechos** en una línea del tiempo.',
+      pasos: [
+        'Escribe tus frases (o pasos) en el orden correcto: el juego las desordena solo.',
+        'Pega el prompt y comprueba que se pueden mover las palabras tocándolas.',
+        'Pide una versión para ordenar sílabas para los más pequeños.',
+      ],
+      prompt: `Crea un juego de ordenar frases en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria.
+Frases (escritas en el orden correcto; el juego las desordena):
+[por ejemplo:
+El perro de mi vecina ladra por las noches.
+Los osos polares viven en el Ártico.
+Mañana iremos al museo con la clase.]
+- Las palabras aparecen desordenadas en fichas grandes. Al tocar una ficha, se coloca en la línea de la frase; al tocarla otra vez, vuelve abajo.
+- Botón «Comprobar»: si está bien, la frase se pone verde con sonido y confeti; si no, marca en rojo las palabras mal colocadas.
+- Botón de pista que coloca la primera palabra.
+- Una frase cada vez, con contador «Frase 2 de 10».
+Todo en español, letra grande. Pon las frases al principio del código.`,
+      aula: 'En inglés funciona genial para el orden de las palabras (adjetivo antes del nombre). Y en ciencias, para los pasos de un experimento.',
+    },
+
+    /* ------------------------------------------------------------ 9 */
+    {
+      dia: 9,
+      titulo: 'Cuento interactivo: elige tu propia aventura 📖',
+      intro: 'Un cuento en el que la clase decide qué hace el protagonista, con varios finales posibles.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'Los cuentos interactivos enganchan muchísimo a la lectura: en cada página hay dos o tres opciones y la historia cambia según lo que elijan. Puedes esconder dentro **preguntas del tema** para poder avanzar.',
+      pasos: [
+        'Pega el prompt: la IA inventa la historia y la convierte en web.',
+        '**Léelo entero** antes de usarlo en clase y pide cambios si algo no te encaja.',
+        'Pídele que añada ilustraciones hechas con emojis grandes en cada página.',
+      ],
+      prompt: `Crea un cuento interactivo de «elige tu propia aventura» en un único archivo HTML (CSS y JavaScript dentro) para niños de [curso] de Primaria.
+Tema: [por ejemplo: un viaje por el sistema solar / una aventura en el bosque para aprender los animales].
+- Unas 10 páginas, cada una con un texto corto (3 o 4 frases), una ilustración hecha con emojis grandes y 2 o 3 botones para decidir qué pasa.
+- 3 finales distintos, todos positivos, y uno de ellos «el gran final».
+- En algunas páginas, para avanzar hay que acertar una pregunta del tema.
+- Botón para que el texto se lea en voz alta (con la voz del navegador, en español).
+- Botón «Volver a empezar» y un mapa de los finales descubiertos.
+Lenguaje sencillo, letra grande. Todo en español.`,
+      aula: 'Léelo en gran grupo y votad a mano alzada cada decisión. Luego, en el rincón de tablets, que busquen los finales que faltan.',
+    },
+
+    /* ------------------------------------------------------------ 10 */
+    {
+      dia: 10,
+      titulo: 'Carrera de cálculo mental 🏎️',
+      intro: 'Operaciones contrarreloj con niveles, para que cada niño practique a su ritmo.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      pasos: [
+        'Ajusta en el prompt las operaciones de tu curso.',
+        'Pruébalo con el teclado de números en pantalla (para tablets).',
+        'Pide los niveles que necesites: «nivel 1 sumas hasta 10, nivel 2 hasta 20…».',
+      ],
+      prompt: `Crea un juego de cálculo mental en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria.
+- Al empezar, se elige el nivel: [por ejemplo: sumas hasta 20, restas hasta 20, tablas del 2, 5 y 10, todas las tablas].
+- Las operaciones salen al azar en grande. Se responde con un teclado de números grande en pantalla (y también con el teclado del ordenador).
+- Un coche avanza por una carretera con cada acierto; hay que llegar a la meta (15 aciertos) antes de que acabe el tiempo (2 minutos).
+- Al fallar, enseña la respuesta correcta un momento y sigue.
+- Al final: aciertos, fallos, las operaciones que ha fallado para repasarlas y el récord guardado en el navegador.
+Colores alegres, todo en español.`,
+      aula: 'Cada niño intenta superar su propio récord, no el de los demás. Así compiten consigo mismos y nadie se queda atrás.',
+      truco: 'Pídele un «modo pizarra»: dos coches, dos equipos y dos teclados en la misma pantalla.',
+    },
+
+    /* ------------------------------------------------------------ 11 */
+    {
+      dia: 11,
+      titulo: 'El reloj interactivo ⏰',
+      intro: 'Aprender la hora moviendo las agujas: un recurso que cuesta encontrar y que hoy te haces en un minuto.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      pasos: [
+        'Pega el prompt y prueba a mover las agujas con el ratón y con el dedo.',
+        'Comprueba que las horas «y cuarto», «y media» y «menos cuarto» se dicen bien.',
+        'Proyéctalo en la pizarra digital: es aún mejor que un reloj de cartulina.',
+      ],
+      prompt: `Crea un reloj interactivo para aprender la hora en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria.
+- Un reloj analógico grande y bonito, con números, en el que se pueden arrastrar las agujas (con el ratón y con el dedo). La aguja de las horas se mueve sola un poco al mover la de los minutos, como en un reloj de verdad.
+- Debajo, la hora en digital y escrita en palabras, como se dice en España («las tres y cuarto», «las cinco menos diez»).
+- Modo práctica: la web dice una hora («Pon las ocho y media») y el alumno mueve las agujas y pulsa «Comprobar».
+- Modo adivina: el reloj marca una hora y hay que elegir entre 3 opciones.
+- Niveles: en punto, y media, y cuarto/menos cuarto, de 5 en 5 minutos.
+Todo en español, colores alegres, letra grande.`,
+      aula: 'Haz preguntas de la vida diaria: «Salimos al recreo a las once y media, ponlo en el reloj».',
+    },
+
+    /* ------------------------------------------------------------ 12 */
+    {
+      dia: 12,
+      titulo: 'Dibujo interactivo con etiquetas 🌱',
+      intro: 'Un dibujo en el que se tocan sus partes para descubrir cómo se llaman: la planta, el cuerpo humano, el ojo, un volcán…',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'La IA puede **dibujar con código** (en un formato que se llama SVG) dibujos sencillos y bonitos con partes que se pueden tocar. Así no necesitas buscar imágenes.',
+      pasos: [
+        'Pega el prompt con el dibujo que quieras.',
+        'Si el dibujo sale raro, pide: «haz el dibujo más sencillo y más bonito, estilo infantil».',
+        'Prueba los tres modos: explorar, examen y etiquetas.',
+      ],
+      prompt: `Crea una actividad interactiva en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria: un dibujo de [por ejemplo: una planta] hecho con SVG dentro del propio archivo, estilo infantil y colorido.
+Partes que se pueden tocar: [por ejemplo: raíz, tallo, hojas, flor, fruto].
+- Modo explorar: al tocar una parte, se ilumina y aparece su nombre y una frase sencilla de para qué sirve, y se lee en voz alta.
+- Modo examen: la web pide «Toca el tallo» y el alumno tiene que tocar la parte correcta. Marcador de aciertos.
+- Modo etiquetas: arrastrar los nombres a su sitio en el dibujo.
+Que funcione con el dedo en tablets y en pizarra digital. Todo en español.`,
+      aula: 'Empieza el tema en modo explorar en la pizarra y termínalo con el modo examen por parejas en las tablets.',
+    },
+
+    /* ------------------------------------------------------------ 13 */
+    {
+      dia: 13,
+      titulo: 'Arreglar y mejorar tus HTML 🔧',
+      intro: 'Llevas ya un montón de juegos. Hoy aprendes a pedir cambios como una profesional y a no perder nunca lo que funciona.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'Lo que más se tarda no es crear el juego, sino ajustarlo. La clave: **explica lo que ves y lo que querrías ver**, un cambio cada vez.',
+      pasos: [
+        'Vuelve al chat donde creaste el juego (los chats se guardan en el menú) y pide los cambios ahí.',
+        'Si empiezas un chat nuevo, **pega el código completo** y debajo lo que quieres cambiar.',
+        'Si algo deja de funcionar: «Antes funcionaba el botón X y ahora no. Arréglalo sin cambiar nada más».',
         'Guarda una copia cada vez que algo funcione bien (`juego-v1.html`, `juego-v2.html`…). Así siempre puedes volver atrás.',
       ],
-      prompt: `Este es el código de mi página:
+      prompt: `Este es el código de mi juego:
 [pega aquí todo el código]
 
 Quiero estos cambios, sin tocar nada más:
-1. [por ejemplo: que la letra sea todavía más grande, porque los de atrás no la ven en la pizarra]
-2. [por ejemplo: que se vea bien también en el móvil]
+1. [por ejemplo: que la letra sea todavía más grande, porque los de atrás no la ven]
+2. [por ejemplo: que se vea bien también en el móvil y en tablet]
 3. [por ejemplo: añade un botón para poner la pantalla completa]
 Dame el archivo completo actualizado.`,
       extra: {
         titulo: '🪄 Frases mágicas para pedir cambios',
         texto: [
           '«Que se vea bien en tablet, en móvil y en pizarra digital.»',
-          '«Hazlo más accesible: buen contraste, letra grande, que se pueda usar con teclado.»',
-          '«Añade sonidos, pero con un botón para silenciarlos.»',
+          '«Hazlo más accesible: buen contraste, letra grande y que se pueda usar con teclado.»',
+          '«Añade un botón para que lea los textos en voz alta.»',
           '«Que guarde el progreso en el navegador para que no se pierda al cerrar.»',
+          '«Añade un modo para dos equipos.»',
           '«Pon todos los textos al principio del código para que yo pueda cambiarlos fácilmente.»',
         ],
       },
-      aula: 'Esta última frase es oro: así puedes cambiar las preguntas o las palabras de tus juegos tú misma, abriendo el archivo con el Bloc de notas, sin volver a la IA.',
+      aula: 'Repasa los juegos de los días anteriores y mejora el que más hayáis usado. ¡Tus alumnos te dirán qué le falta!',
+    },
+
+    /* ------------------------------------------------------------ 14 */
+    {
+      dia: 14,
+      titulo: 'Kit de aula: ruleta, temporizador y semáforo ⏱️',
+      intro: 'Herramientas interactivas para el día a día de la clase, que usarás a todas horas.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      pasos: [
+        'Pega el prompt: te hará las tres herramientas en una sola página con pestañas.',
+        'Los nombres de la ruleta los escribes tú **en la propia página**, una vez abierta en tu ordenador: así no pasan por la IA.',
+        'Guárdala en el escritorio del ordenador de clase para tenerla siempre a mano.',
+      ],
+      prompt: `Crea una página web en un único archivo HTML (CSS y JavaScript dentro) con 3 herramientas para el aula de Primaria, cada una en una pestaña:
+1. Ruleta: una caja de texto donde escribo nombres o tareas (uno por línea), botón «Girar» y una ruleta de colores que gira con sonido y muestra el elegido en grande. Opción de quitar al que ya ha salido. Que guarde la lista en el navegador.
+2. Temporizador: botones rápidos de 1, 3, 5 y 10 minutos, una cuenta atrás enorme y un círculo que se va vaciando. Que avise con un sonido suave al terminar.
+3. Semáforo de trabajo: tres botones (verde: trabajo en silencio, amarillo: hablamos en voz baja, rojo: atención a la maestra) que ponen toda la pantalla de ese color con un icono grande.
+Diseño alegre, botones grandes, letra muy legible en pizarra digital. Todo en español.`,
+      aula: 'La ruleta da mucho juego: quién lee, quién reparte, el orden de las exposiciones o qué pregunta del repaso toca. El temporizador visual ayuda mucho a los que se agobian con el tiempo.',
+    },
+
+    /* ------------------------------------------------------------ 15 */
+    {
+      dia: 15,
+      titulo: 'El tablero de repaso con dado 🎲',
+      intro: 'Un juego de tablero digital tipo «oca» para repasar por equipos: tiras el dado, caes en una casilla y respondes.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      pasos: [
+        'Escribe en el prompt las preguntas de repaso (o pide que las invente sobre tu tema).',
+        'Pruébalo con 2 o 3 equipos.',
+        'Pide casillas especiales con tu toque: «casilla de baile», «casilla de trabalenguas»…',
+      ],
+      prompt: `Crea un juego de tablero de repaso en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria, para jugar en la pizarra digital por equipos.
+- Tablero con forma de camino de 30 casillas de colores, con dibujos de emojis, sobre el tema [tema].
+- De 2 a 4 equipos, cada uno con su ficha de un color. Se turnan.
+- Botón «Tirar el dado» con un dado grande animado.
+- Al caer en una casilla, sale una pregunta del tema. Si aciertan, se quedan; si fallan, retroceden 2 casillas. (La maestra pulsa «Correcta» o «Incorrecta».)
+- Casillas especiales: ⭐ tira otra vez, 🌀 vuelve a la salida, 🎵 cantad una canción, 🔁 cambia el sitio con otro equipo.
+- Al llegar a la meta, pantalla de ganador con confeti.
+Preguntas: [escribe tus preguntas, o «inventa 30 preguntas sobre el tema»]
+Todo en español. Pon las preguntas al principio del código.`,
+      aula: 'Perfecto para el último día antes de las vacaciones o para repasar antes de un examen. ¡Nadie querrá que suene el timbre!',
+    },
+
+    /* ------------------------------------------------------------ 16 */
+    {
+      dia: 16,
+      titulo: 'Escape room digital 🔐',
+      intro: 'Retos encadenados con candados: cada reto resuelto da un código que abre el siguiente. ¡Uno de los recursos favoritos del alumnado!',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'Un escape room engancha porque hay **una historia y una misión**: «el Grinch ha escondido los regalos de la clase», «un científico se ha dejado el laboratorio cerrado»… Cada candado es un reto del tema.',
+      pasos: [
+        'Elige la historia y los retos (o deja que la IA los invente).',
+        'Pega el prompt y **juégalo tú entero** antes, para comprobar que todos los códigos funcionan.',
+        'Pide una versión imprimible de las pistas para trabajar en equipos con papel.',
+      ],
+      prompt: `Crea un escape room digital en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria, para jugar por equipos.
+Historia: [por ejemplo: el Grinch ha escondido los regalos de la clase en una caja fuerte con 5 candados].
+- Una pantalla de inicio con la historia, ilustrada con emojis, y un cronómetro de 30 minutos.
+- 5 retos sobre [tema], uno tras otro: un acertijo, unas operaciones, una palabra escondida, un código de colores y una pregunta final. Cada reto da un número o una palabra.
+- Cada candado se abre escribiendo el código correcto (con animación del candado abriéndose y sonido). Si se equivocan, el candado tiembla.
+- Botón de pista en cada reto (resta 1 minuto).
+- Final con los regalos rescatados, confeti y el tiempo que han tardado.
+Todo en español, letra grande. Pon los retos y los códigos al principio del código.`,
+      aula: 'Cada equipo en una tablet o por turnos en la pizarra. Imprime un «diploma de escapistas» para el equipo ganador.',
     },
 
     /* ------------------------------------------------------------ 17 */
     {
       dia: 17,
-      titulo: 'Publica tus páginas gratis en internet 🚀',
-      intro: 'Hasta ahora tus juegos viven en tu ordenador. Hoy les das una dirección web para abrirlos desde cualquier sitio.',
-      herramientas: [{ nombre: 'Netlify Drop', url: 'https://app.netlify.com/drop' }],
-      gratis: 'Netlify tiene un plan gratuito más que suficiente para tus páginas. Crea una cuenta gratis para que no se borren.',
-      explicacion: 'Netlify Drop es la forma más fácil de publicar: **arrastras una carpeta y te da un enlace**. Lo puedes abrir en la pizarra, en las tablets o compartirlo con otros docentes.',
+      titulo: 'Fichas que se corrigen solas ✅',
+      intro: 'Ejercicios de rellenar huecos y elegir la opción, que se corrigen al momento y también se pueden imprimir.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'Coge una ficha que ya uses y conviértela en interactiva: el alumno sabe al instante qué ha hecho bien y qué no, y tú ahorras tiempo corrigiendo.',
       pasos: [
-        'Crea una carpeta en tu ordenador, por ejemplo `concurso-animales`.',
-        'Mete dentro tu archivo HTML y **cámbiale el nombre a** `index.html` (así se abre solo).',
-        'Entra en Netlify Drop, crea tu cuenta gratis y **arrastra la carpeta** a la zona punteada.',
-        'En unos segundos tendrás un enlace del tipo `algo-raro-123.netlify.app`. En los ajustes del sitio puedes cambiarle el nombre por uno bonito, como `concurso-animales.netlify.app`.',
-        'Para actualizarlo, en tu sitio de Netlify ve a **Deploys** y vuelve a arrastrar la carpeta.',
+        'Copia en el prompt el texto de una ficha que ya uses (sin datos de alumnos).',
+        'Prueba a rellenarla bien y mal para ver cómo corrige.',
+        'Pide el botón de imprimir para tener también la versión en papel.',
       ],
-      prompt: `Tengo un juego en un archivo HTML y lo voy a publicar en internet para usarlo en clase.
-Revisa el código y dime si hay algo que no funcionaría en internet (por ejemplo, archivos que estén en mi ordenador) y arréglalo.
-Añade también en el <head> un título bonito y un icono con un emoji, para que se vea bien en la pestaña del navegador.
-[pega aquí el código]`,
-      aula: 'Convierte el enlace en un **código QR** (busca «generador QR gratis» o pídelo en Canva) y pégalo en la mesa del rincón de tablets: escanean y juegan.',
-      truco: 'Mañana aprendes a meter estos juegos dentro de tu blog. ¡Guarda los enlaces!',
+      prompt: `Convierte esta ficha en una ficha interactiva que se corrija sola, en un único archivo HTML (CSS y JavaScript dentro), para alumnos de [curso] de Primaria:
+[pega aquí tu ficha, marcando las respuestas correctas entre *asteriscos*, por ejemplo: «El *sol* es una estrella»]
+- Los huecos se rellenan escribiendo (sin tener en cuenta mayúsculas ni tildes) o eligiendo en un desplegable.
+- Botón «Corregir»: las respuestas bien se ponen en verde y las mal en rojo, con la nota en forma de estrellas.
+- Botón «Ver soluciones» con contraseña para la maestra: [la que tú quieras].
+- Botón «Imprimir» con la ficha en blanco, bonita y con hueco para el nombre.
+Letra grande, todo en español.`,
+      aula: 'Úsala como «ficha de salida» al final de la clase: en 5 minutos ves quién lo ha entendido.',
+      truco: 'La contraseña de soluciones es solo para que los niños no miren: alguien que sepa abrir el código podría verla. Para un control importante, mejor en papel.',
     },
 
     /* ------------------------------------------------------------ 18 */
     {
       dia: 18,
-      titulo: 'Crea tu blog de recursos 📝',
-      intro: '¡El gran día! Tu blog para compartir todo lo que estás creando con familias, alumnos y compañeros.',
-      herramientas: [
-        { nombre: 'Blogger', url: 'https://www.blogger.com' },
-        { nombre: 'Google Sites', url: 'https://sites.google.com' },
-      ],
-      gratis: 'Los dos son gratis con tu cuenta de Google y no tienen anuncios obligatorios.',
-      explicacion: [
-        '**Blogger** es un blog clásico: publicas entradas por fecha (por ejemplo, «Juego de los animales vertebrados»). Ideal para ir compartiendo recursos poco a poco.',
-        '**Google Sites** es una web con páginas fijas (por ejemplo, «Lengua», «Mates», «Juegos»). Ideal para tenerlo todo ordenado por asignaturas.',
-        'En los dos puedes **meter tus juegos HTML dentro** para que se jueguen sin salir del blog.',
-      ],
+      titulo: 'Juegos que hablan y escuchan 🗣️',
+      intro: 'Los navegadores pueden leer en voz alta y entender lo que dices. Perfecto para dictados, pronunciación en inglés y lectura.',
+      herramientas: CREAR,
+      gratis: 'Gratis. Leer en voz alta funciona en casi todos los navegadores. Lo de escuchar (reconocimiento de voz) funciona mejor en **Chrome** y necesita internet y permiso para el micrófono.',
+      explicacion: 'No hace falta grabar nada: el propio navegador tiene una voz en español y en inglés. Así puedes hacer un **dictado que se repite solo**, un **juego de pronunciación** o que los cuentos se lean en voz alta.',
       pasos: [
-        'Elige Blogger o Google Sites y crea tu blog. Ponle un nombre con gancho.',
-        'Para meter un juego en **Blogger**: crea una entrada nueva, cambia a la **vista HTML** (el icono del lápiz arriba a la izquierda, o el de `< >`) y pega el código de abajo con el enlace de tu juego del día 17.',
-        'Para meter un juego en **Google Sites**: Insertar → **Insertar** → «Por URL» y pega el enlace de tu juego. O «Insertar código» y pega el código de abajo.',
-        'Publica y comprueba que se ve bien también desde el móvil.',
+        'Pega el prompt del dictado y prueba a escuchar las palabras.',
+        'Prueba el juego de pronunciación en Chrome: te pedirá permiso para el micrófono.',
+        'Ajusta la velocidad de la voz para los más pequeños.',
       ],
-      prompt: `<iframe src="https://TU-JUEGO.netlify.app" width="100%" height="650" style="border:0; border-radius:16px;" allowfullscreen></iframe>`,
-      extra: {
-        titulo: '🤖 Que la IA te ayude a escribir el blog',
-        texto: 'Pídele: «Escribe la entrada de un blog de recursos educativos presentando un juego de [tema] para [curso]: para qué sirve, cómo se juega y una idea para usarlo en clase. Tono cercano, unas 150 palabras». ¡Y luego le pones tu toque!',
-      },
-      aula: 'Cuidado con las fotos: no publiques imágenes de alumnos sin la autorización de las familias y del centro. Para ilustrar, usa las imágenes que creaste el día 6.',
-      truco: 'El «prompt» de hoy no es para la IA: es el código que se pega en el blog. Cambia `TU-JUEGO.netlify.app` por el enlace de tu juego.',
+      prompt: `Crea un dictado interactivo en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria.
+Palabras o frases: [por ejemplo: palabras con B y V, o con G y J]
+- Botón grande 🔊 que lee la palabra en voz alta con la voz del navegador (en español de España), con control de velocidad (lenta, normal).
+- El alumno la escribe y pulsa «Comprobar». Si está mal, le enseña en qué letra se ha equivocado.
+- Al final, resumen con las palabras falladas para repasarlas.
+
+Y en otro archivo aparte, un juego de pronunciación en inglés: sale un dibujo con emoji y la palabra, el alumno pulsa el micrófono y la dice; si el navegador la reconoce, gana una estrella. Que tenga también un botón para escuchar cómo se pronuncia.`,
+      aula: 'El dictado es ideal para el rincón de tablets con auriculares: cada niño va a su ritmo y puede repetir las palabras las veces que quiera.',
     },
 
     /* ------------------------------------------------------------ 19 */
     {
       dia: 19,
-      titulo: 'Teachable Machine: enseña a una máquina a aprender 🤖',
-      intro: 'Para que tus alumnos entiendan qué es la IA, no hay nada mejor que entrenar una delante de ellos.',
-      herramientas: [{ nombre: 'Teachable Machine', url: 'https://teachablemachine.withgoogle.com' }],
-      gratis: 'Gratis y sin cuenta. Funciona en el navegador, y las imágenes de la cámara se procesan en tu propio ordenador.',
-      explicacion: 'Teachable Machine es una web de Google en la que, con la cámara, le enseñas ejemplos a un ordenador (por ejemplo, objetos de dos colores) y aprende a reconocerlos. Es la mejor forma de explicar que **la IA aprende de los ejemplos que le damos**.',
+      titulo: 'El termómetro de las emociones 💛',
+      intro: 'Un recurso interactivo para empezar el día hablando de cómo se sienten.',
+      herramientas: CREAR,
+      gratis: GRATIS,
+      explicacion: 'La educación emocional también se puede trabajar con recursos interactivos: un **panel de emociones** para expresar cómo se sienten, una **ruleta de la calma** con ideas para tranquilizarse o un **juego de reconocer emociones**.',
       pasos: [
-        'Entra, pulsa «Empezar» y elige **Proyecto de imagen**.',
-        'Crea dos clases, por ejemplo «Fruta» y «No es fruta». Con la webcam, haz unas 30 fotos de cada una mostrando objetos.',
-        'Pulsa **Entrenar modelo** y espera unos segundos.',
-        'Prueba con objetos nuevos: ¡la máquina adivina! Y cuando falle, pregunta a la clase: ¿por qué se habrá equivocado?',
+        'Pega el prompt y prueba las tres partes.',
+        'Ajusta las ideas de calma a las que uséis en clase.',
+        'Recuerda: el panel no guarda nombres, solo cuántos niños eligen cada emoción.',
       ],
-      prompt: `Prepárame una sesión de 45 minutos para explicar qué es la inteligencia artificial a niños de [curso] de Primaria usando Teachable Machine (la web de Google para entrenar un modelo con la cámara).
-Incluye: una pregunta inicial para despertar la curiosidad, una explicación con un ejemplo de la vida real que entiendan, la actividad paso a paso (la hago yo con mi cámara y ellos me traen los objetos), preguntas para reflexionar cuando la máquina se equivoque y un cierre sobre por qué no hay que creerse todo lo que dice una máquina.`,
-      aula: 'Entrena la máquina con objetos de clase y luego «engáñala» con objetos raros. Saldrá solo la conversación más importante: las máquinas solo saben lo que les enseñamos.',
-      truco: 'Hazlo tú con tu cámara y que los niños elijan y muestren objetos (no sus caras).',
+      prompt: `Crea un recurso de educación emocional en un único archivo HTML (CSS y JavaScript dentro) para alumnos de [curso] de Primaria, con 3 pestañas:
+1. ¿Cómo me siento hoy?: 6 emociones grandes con emoji (alegría, tristeza, enfado, miedo, calma, sorpresa). Al tocar una, sale una frase amable y se suma a un gráfico de barras anónimo de toda la clase (sin nombres). Botón para reiniciar el día.
+2. Rincón de la calma: una burbuja que se hincha y deshincha despacio para respirar al ritmo («Toma aire… suelta…») y una ruleta con ideas para calmarse (beber agua, contar hasta 10, dibujar…).
+3. Adivina la emoción: situaciones cortas («Se le ha caído el helado…») y hay que elegir cómo se siente la persona.
+Colores suaves y tranquilos, letra grande. Todo en español.`,
+      aula: 'Úsalo en la asamblea de la mañana. El gráfico anónimo te da una pista rápida del ánimo del grupo sin señalar a nadie.',
     },
 
     /* ------------------------------------------------------------ 20 */
     {
       dia: 20,
-      titulo: 'Quick, Draw! y AutoDraw: jugar a adivinar dibujos ✏️',
-      intro: 'Dos juegos de Google para ver cómo «mira» una IA, y una herramienta para hacer dibujos bonitos aunque dibujes fatal.',
+      titulo: 'Imágenes para tus juegos 🎨',
+      intro: 'Cómo poner ilustraciones bonitas en tus HTML: hechas con IA, con emojis o dibujadas con código.',
       herramientas: [
-        { nombre: 'Quick, Draw!', url: 'https://quickdraw.withgoogle.com' },
-        { nombre: 'AutoDraw', url: 'https://www.autodraw.com' },
+        { nombre: 'Microsoft Designer', url: 'https://designer.microsoft.com' },
+        { nombre: 'Gemini', url: 'https://gemini.google.com' },
       ],
-      gratis: 'Gratis y sin cuenta.',
+      gratis: 'Microsoft Designer es gratis con una cuenta de Microsoft (con un número de imágenes al día). Gemini también crea imágenes en su versión gratuita.',
       explicacion: [
-        '**Quick, Draw!**: la web te pide que dibujes algo (un gato, una bicicleta…) en 20 segundos, y una IA intenta adivinarlo mientras dibujas. Aprendió viendo millones de dibujos de gente de todo el mundo.',
-        '**AutoDraw**: haces un garabato y te propone dibujos bien hechos que se parecen. Ideal para fichas y carteles.',
+        'Tienes tres opciones: **emojis** (lo más fácil, funcionan siempre), **dibujos con código SVG** (la IA los dibuja dentro del HTML, como el día 12) o **imágenes hechas con IA**.',
+        'Si usas imágenes de IA, guárdalas en la **misma carpeta** que tu HTML y dile a la IA cómo se llaman (por ejemplo, `leon.png`). Al publicar (día 21) sube la carpeta entera.',
       ],
       pasos: [
-        'Juega tú una partida de Quick, Draw!.',
-        'Proyéctalo en la pizarra digital y que salgan los alumnos a dibujar por turnos.',
-        'Prueba AutoDraw: dibuja una casa torcida y elige el dibujo que te sugiere.',
+        'Crea las imágenes con el prompt de abajo en Microsoft Designer o Gemini y descárgalas.',
+        'Ponles nombres sencillos, sin espacios ni tildes: `leon.png`, `jirafa.png`…',
+        'Mételas en la carpeta de tu juego y pídele a la IA: «usa las imágenes leon.png, jirafa.png… que están en la misma carpeta».',
       ],
-      prompt: `Quiero hacer una actividad con el juego Quick, Draw! (una IA que adivina dibujos) en [curso] de Primaria.
-Dame 8 preguntas para comentar con los niños después de jugar, para que piensen en cómo aprende una máquina. Por ejemplo: ¿por qué ha adivinado tan rápido el sol y no la jirafa?
-Y una actividad de plástica para hacer a continuación, sin ordenador.`,
-      aula: 'Al terminar, pregunta: ¿cómo creéis que ha aprendido a adivinar? Así se entiende que la IA aprende de muchos ejemplos hechos por personas.',
+      prompt: `Ilustración infantil, estilo dibujo animado suave y colores alegres, de [por ejemplo: un león simpático sentado].
+Fondo blanco liso, sin texto, centrado, para usar como tarjeta en un juego de Primaria.`,
+      extra: {
+        titulo: '🖍️ Bonus: todas con el mismo estilo',
+        texto: 'Para que todas las imágenes de un juego pegen entre sí, usa siempre la misma frase de estilo y cambia solo el animal u objeto. Y pide siempre «sin texto»: la IA no escribe bien dentro de las imágenes.',
+      },
+      aula: 'Mejora el memory del día 4 con dibujos de verdad: ¡parecerá un juego comprado!',
     },
 
     /* ------------------------------------------------------------ 21 */
     {
       dia: 21,
-      titulo: 'Canciones con IA para aprender 🎵',
-      intro: 'Las tablas, los ríos de España o los verbos irregulares… ¡con una canción pegadiza se aprenden solos!',
-      herramientas: [
-        { nombre: 'Suno', url: 'https://suno.com' },
-        { nombre: 'Gemini', url: 'https://gemini.google.com' },
-      ],
-      gratis: 'Suno tiene un plan gratuito con unos cuantos créditos cada día (suficiente para varias canciones). Las canciones gratuitas son para uso no comercial, como en clase.',
-      explicacion: 'Primero le pides a un chat de IA la letra de la canción, la revisas tú y después Suno le pone música y voz en el estilo que quieras: pop, rap, rumba, villancico…',
+      titulo: 'Publica tus juegos gratis en internet 🚀',
+      intro: 'Hasta ahora tus juegos viven en tu ordenador. Hoy les das una dirección web para abrirlos desde cualquier tablet, la pizarra o casa.',
+      herramientas: [{ nombre: 'Netlify Drop', url: 'https://app.netlify.com/drop' }],
+      gratis: 'Netlify tiene un plan gratuito más que suficiente. Crea una cuenta gratis para que tus juegos no se borren.',
+      explicacion: 'Netlify Drop es la forma más fácil de publicar: **arrastras una carpeta y te da un enlace**. Con un enlace, tus alumnos pueden jugar desde las tablets o desde casa, y lo puedes compartir con otros docentes.',
       pasos: [
-        'Pide la letra con el prompt de abajo y revisa que el contenido sea correcto.',
-        'Entra en Suno, crea tu cuenta y busca la opción de escribir tu propia letra (modo «Custom» o «Personalizado»).',
-        'Pega la letra y escribe el estilo, por ejemplo: `pop infantil alegre, voz clara, ritmo lento`.',
-        'Escucha las dos versiones que te hace y descarga la que más te guste.',
+        'Crea una carpeta, por ejemplo `concurso-animales`, y mete dentro tu HTML (y sus imágenes, si tiene).',
+        '**Cambia el nombre del HTML a** `index.html` (así se abre solo).',
+        'Entra en Netlify Drop, crea tu cuenta gratis y **arrastra la carpeta** a la zona punteada.',
+        'En unos segundos tendrás un enlace del tipo `algo-raro-123.netlify.app`. En los ajustes del sitio puedes cambiarle el nombre por uno bonito, como `concurso-animales.netlify.app`.',
+        'Para actualizarlo, en tu sitio de Netlify ve a **Deploys** y vuelve a arrastrar la carpeta.',
       ],
-      prompt: `Escribe la letra de una canción infantil, pegadiza y fácil de memorizar, para que niños de [curso] aprendan [contenido, por ejemplo: la tabla del 7].
-Estructura: estrofa – estribillo – estrofa – estribillo. Frases cortas que rimen, y un estribillo muy repetitivo.
-Comprueba que todos los datos son correctos.`,
-      aula: 'Poned la canción al empezar la clase durante una semana. Luego, por grupos, que inventen otra estrofa: ¡también es escritura creativa!',
-      truco: 'Escucha siempre la canción entera antes de ponerla en clase: a veces la IA pronuncia mal alguna palabra.',
+      prompt: `Voy a publicar este juego en internet para que mis alumnos lo usen desde tablets.
+Revisa el código y dime si hay algo que no funcionaría en internet (por ejemplo, archivos que estén en mi ordenador) y arréglalo.
+Añade en el <head> un título bonito y un icono con un emoji para la pestaña del navegador, y que se vea bien en tablets y móviles.
+[pega aquí el código]`,
+      aula: 'Convierte el enlace en un **código QR** (busca «generador de QR gratis») y pégalo en la mesa del rincón de tablets: escanean y juegan.',
     },
 
     /* ------------------------------------------------------------ 22 */
     {
       dia: 22,
-      titulo: 'MagicSchool: herramientas de IA hechas para docentes 🪄',
-      intro: 'Una web con decenas de herramientas de IA ya preparadas para profes: solo rellenas un formulario.',
-      herramientas: [{ nombre: 'MagicSchool', url: 'https://www.magicschool.ai' }],
-      gratis: 'Tiene un plan gratuito para docentes con la mayoría de herramientas. Puedes pedirle los resultados en español.',
-      explicacion: 'En lugar de escribir el prompt, eliges una herramienta (generador de rúbricas, de preguntas, de textos por niveles, de ideas para una clase…) y rellenas los campos. Está en inglés, pero responde perfectamente en español.',
-      pasos: [
-        'Regístrate gratis como docente (puedes entrar con tu cuenta de Google).',
-        'Explora las herramientas. Para empezar, prueba **Text Leveler** (adapta un texto a otro nivel) y **Multiple Choice Quiz** (preguntas tipo test).',
-        'En los campos escribe en español y añade: «Responde en español de España».',
-        'Compara con lo que te daba Gemini: elige la herramienta con la que te sientas más cómoda.',
+      titulo: 'Tu blog de recursos con los juegos dentro 📝',
+      intro: '¡El gran día! Tu blog para compartir los juegos con tus alumnos, sus familias y otros docentes, y que se jueguen sin salir del blog.',
+      herramientas: [
+        { nombre: 'Blogger', url: 'https://www.blogger.com' },
+        { nombre: 'Google Sites', url: 'https://sites.google.com' },
       ],
-      prompt: `(Para pegar en el campo de detalles de cualquier herramienta de MagicSchool)
-Responde en español de España. Alumnado de [curso] de Primaria, [edad] años. Tema: [tema]. Lenguaje sencillo y cercano, con ejemplos de la vida cotidiana de un niño.`,
-      aula: 'Las preguntas tipo test que te genere puedes pegarlas en el concurso del día 12: «cambia las preguntas de mi juego por estas».',
-      truco: 'MagicSchool también avisa sobre la privacidad: igual que siempre, nada de datos de alumnos.',
+      gratis: 'Los dos son gratis con tu cuenta de Google.',
+      explicacion: [
+        '**Blogger** es un blog clásico: publicas entradas por fecha («Juego: los animales vertebrados»). Ideal para ir compartiendo recursos poco a poco.',
+        '**Google Sites** es una web con páginas fijas («Lengua», «Mates», «Juegos»). Ideal para tenerlo todo ordenado por asignaturas.',
+        'En los dos puedes **meter tus juegos dentro** con el enlace que conseguiste ayer.',
+      ],
+      pasos: [
+        'Elige Blogger o Google Sites y crea tu blog. Ponle un nombre con gancho.',
+        'Para meter un juego en **Blogger**: crea una entrada nueva, cambia a la **vista HTML** (icono del lápiz arriba a la izquierda o el de `< >`) y pega el código de abajo con el enlace de tu juego.',
+        'Para meter un juego en **Google Sites**: Insertar → **Insertar** → «Por URL» y pega el enlace de tu juego. O «Insertar código» y pega el código de abajo.',
+        'Publica y comprueba que el juego se ve y se juega bien desde una tablet y un móvil.',
+      ],
+      prompt: `<iframe src="https://TU-JUEGO.netlify.app" width="100%" height="650" style="border:0; border-radius:16px;" allowfullscreen></iframe>`,
+      extra: {
+        titulo: '🤖 Que la IA te ayude a escribir cada entrada',
+        texto: 'Pídele: «Escribe la entrada de un blog de recursos educativos presentando un juego de [tema] para [curso]: para qué sirve, cómo se juega y una idea para usarlo en clase. Tono cercano, unas 150 palabras». ¡Y luego le pones tu toque!',
+      },
+      aula: 'No publiques fotos de alumnos sin autorización de las familias y del centro. Para ilustrar las entradas, usa capturas de tus juegos.',
+      truco: 'El «prompt» de hoy no es para la IA: es el código que se pega en el blog. Cambia `TU-JUEGO.netlify.app` por el enlace de tu juego.',
     },
 
     /* ------------------------------------------------------------ 23 */
     {
       dia: 23,
-      titulo: 'Wordwall: la IA te da el contenido, Wordwall el juego 🎡',
-      intro: 'Una de las webs favoritas de los profes: ruletas, cuestionarios, emparejar, laberintos… con tu contenido.',
-      herramientas: [{ nombre: 'Wordwall', url: 'https://wordwall.net/es' }],
-      gratis: 'El plan gratuito de Wordwall permite crear varias actividades (unas 5) y usar las plantillas básicas. Puedes borrar las viejas para hacer nuevas.',
-      explicacion: 'Wordwall convierte una lista de preguntas o palabras en juegos interactivos. Y con el mismo contenido cambias de juego con un clic: lo que era un cuestionario se convierte en una ruleta o en un juego de emparejar.',
-      pasos: [
-        'Pídele a la IA el contenido con el prompt de abajo.',
-        'Entra en Wordwall, crea tu cuenta gratis y pulsa **Crear actividad**.',
-        'Elige una plantilla (por ejemplo, «Une las parejas» o «Cuestionario») y pega el contenido.',
-        'Juega y luego prueba a cambiar la plantilla en el panel de la derecha. ¡Mismo contenido, otro juego!',
+      titulo: 'Webs interactivas ya hechas para tu alumnado 🤖',
+      intro: 'Tres webs gratuitas para que tus alumnos jueguen con la IA y entiendan cómo funciona.',
+      herramientas: [
+        { nombre: 'Quick, Draw!', url: 'https://quickdraw.withgoogle.com' },
+        { nombre: 'AutoDraw', url: 'https://www.autodraw.com' },
+        { nombre: 'Teachable Machine', url: 'https://teachablemachine.withgoogle.com' },
       ],
-      prompt: `Crea el contenido para un juego de Wordwall de [curso] de Primaria sobre [tema].
-Dame 12 parejas (concepto – definición corta) en este formato, una por línea, sin numerar:
-concepto | definición
-Que las definiciones tengan menos de 10 palabras y sean muy claras.`,
-      aula: 'Wordwall también tiene muchísimas actividades ya hechas por otros docentes: busca tu tema antes de crear la tuya.',
+      gratis: 'Las tres son gratis y no necesitan cuenta.',
+      explicacion: [
+        '**Quick, Draw!**: dibujas algo en 20 segundos y una IA intenta adivinarlo mientras dibujas. Aprendió viendo millones de dibujos de gente de todo el mundo.',
+        '**AutoDraw**: haces un garabato y te propone dibujos bien hechos que se parecen. Ideal para que los alumnos ilustren sus trabajos.',
+        '**Teachable Machine**: con la cámara le enseñas a un ordenador a reconocer objetos (por ejemplo, frutas y no frutas). La mejor forma de entender que **la IA aprende de los ejemplos que le damos**. Las imágenes se procesan en tu propio ordenador.',
+      ],
+      pasos: [
+        'Proyecta Quick, Draw! en la pizarra y que salgan los alumnos a dibujar por turnos.',
+        'En Teachable Machine: «Empezar» → **Proyecto de imagen**. Crea dos clases, haz unas 30 fotos de objetos de cada una con la webcam y pulsa **Entrenar modelo**.',
+        'Prueba con objetos nuevos y, cuando falle, pregunta a la clase: ¿por qué se habrá equivocado?',
+      ],
+      aula: 'En Teachable Machine, usa tú la cámara y que los niños elijan y muestren objetos (no sus caras). Saldrá sola la conversación más importante: las máquinas solo saben lo que les enseñamos.',
     },
 
     /* ------------------------------------------------------------ 24 */
     {
       dia: 24,
-      titulo: 'Tu asistente de aula personal 🎄',
-      intro: '¡Último día! Hoy creas una IA a tu medida que ya sabe quién eres, cómo es tu clase y cómo te gusta trabajar.',
-      herramientas: [{ nombre: 'Gemini (Gems)', url: 'https://gemini.google.com' }],
-      gratis: 'Las **Gems** de Gemini son gratis con tu cuenta de Google.',
+      titulo: 'Tu portal de juegos y tu fábrica de HTML 🎄',
+      intro: '¡Último día! Juntas todos tus juegos en una sola web para tu clase y te creas un asistente que te hace HTML a tu gusto.',
+      herramientas: [{ nombre: 'Gemini (Gems)', url: 'https://gemini.google.com' }, ...CREAR.slice(1)],
+      gratis: 'Gratis. Las **Gems** de Gemini (asistentes con instrucciones fijas) están en la versión gratuita.',
       explicacion: [
-        'Una **Gem** es un Gemini con instrucciones fijas: le explicas una vez cómo es tu trabajo y ya no tienes que repetirlo en cada conversación.',
-        'Por ejemplo, una Gem «Mi ayudante de 3.º» que siempre responde pensando en niños de 8 años, con tu estilo, siguiendo la LOMLOE y proponiendo adaptaciones.',
+        '**El portal**: una página de inicio con un botón para cada juego que has creado este mes, ordenados por asignaturas. La publicas como el día 21 y es la web de tu clase.',
+        '**La fábrica**: una Gem es un Gemini que ya sabe cómo te gustan los juegos (letra grande, un solo archivo, en español…). Solo le dices «un memory de los planetas» y lo hace a tu manera.',
       ],
       pasos: [
-        'Entra en Gemini, abre el menú y busca **Gems** → **Nueva Gem**.',
-        'Ponle un nombre y pega en las instrucciones el texto de abajo, cambiando los [corchetes].',
-        'Guárdala. A partir de ahora, cuando abras tu Gem, solo tienes que decirle: «mañana toca fracciones» y ella ya sabe el resto.',
-        'Repasa los 24 días y apunta en tu blog tus prompts favoritos: ese es tu **banco de prompts**. ¡Será el primer recurso que compartas! 🦆',
+        'Mete todos tus juegos en una carpeta, cada uno con un nombre sencillo (`memory-animales.html`, `reloj.html`…).',
+        'Pide el portal con el prompt de abajo, guárdalo como `index.html` en esa carpeta y publícala entera en Netlify Drop.',
+        'Después, en Gemini ve a **Gems** → **Nueva Gem** y pega como instrucciones tu receta del día 2. Ponle de nombre «Fábrica de juegos».',
+        'Comparte el enlace del portal en tu blog. ¡Feliz Navidad! 🦆',
       ],
-      prompt: `Eres mi ayudante para preparar clases. Soy maestra de Primaria en España y doy clase en [curso] ([edad] años). Mi grupo es [cómo es tu clase en general, sin datos personales: por ejemplo, muy movido, les encanta jugar en equipo y hay varios niveles de lectura].
-Cuando te pida algo:
-- Propón actividades prácticas, cortas y con movimiento o juego.
-- Usa un lenguaje adaptado a su edad en todo lo que sea para ellos.
-- Ten en cuenta la LOMLOE (situaciones de aprendizaje, competencias) y el DUA.
-- Ofrece siempre una adaptación para quien necesita apoyo y otra para quien va más rápido.
-- Si te pido un juego o página web, hazlo en un único archivo HTML con CSS y JavaScript dentro, con letra grande para la pizarra digital y en español.
-- Si no estás seguro de un dato, dímelo.
-- Nunca me pidas datos personales de mis alumnos.`,
-      aula: 'Con todo lo de este mes ya puedes: preparar unidades, adaptar fichas, crear cuentos, imágenes, canciones y tus propios juegos web, y compartirlo todo en tu blog. ¡Feliz Navidad, Marina! 🎄',
+      prompt: `Crea la página de inicio de los juegos de mi clase en un único archivo HTML (CSS y JavaScript dentro), para alumnos de [curso] de Primaria.
+Título: «Los juegos de [nombre de la clase]».
+Juegos (cada uno es un archivo de la misma carpeta):
+[por ejemplo:
+Mates – Carrera de cálculo – calculo.html – 🏎️
+Mates – El reloj – reloj.html – ⏰
+Lengua – Ordena la frase – frases.html – 🧩
+Ciencias – Arrastra y clasifica – reciclaje.html – ♻️
+Inglés – Memory de animales – memory.html – 🐶]
+- Pestañas o secciones por asignatura, con un botón grande de color para cada juego (con su emoji).
+- Al pulsar un botón se abre el juego; dentro de cada juego no hace falta tocar nada.
+- Un buscador sencillo y un apartado «Juego del día» al azar.
+Diseño alegre, letra grande, que se vea bien en tablets. Todo en español.`,
+      aula: 'Este mes has creado más de 20 recursos interactivos: juegos, herramientas de aula, fichas que se corrigen solas, cuentos y escape rooms. ¡Feliz Navidad, Marina! 🎄',
     },
   ],
 };
